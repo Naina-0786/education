@@ -1,13 +1,8 @@
-import React, { use, useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import axios from 'axios';
 
 // Define interface for course data
-interface Course {
-    id: number;
-    title: string;
-    teacher: string;
-    enrolled: number;
-}
+
 
 // Sidebar Component
 const Sidebar: React.FC = () => {
@@ -73,11 +68,7 @@ interface studentType {
 
 // Course Management Component
 const CourseManagement: React.FC = () => {
-    const [courses, setCourses] = useState<Course[]>([
-        { id: 1, title: 'Calculus I', teacher: 'Dr. Adams', enrolled: 25 },
-        { id: 2, title: 'Physics 101', teacher: 'Prof. Brown', enrolled: 30 },
-        { id: 3, title: 'Literature', teacher: 'Ms. Carter', enrolled: 20 },
-    ]);
+
 
     const [student, setStudent] = useState<studentType[]>([])
 
@@ -92,7 +83,7 @@ const CourseManagement: React.FC = () => {
         console.log(roots.data);
 
 
-    }   
+    }
     useEffect(() => {
         kite();
     }, []);
